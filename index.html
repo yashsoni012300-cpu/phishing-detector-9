@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Phishing URL Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="three-container"></div>
+
+    <div class="bg-animation">
+        <div class="bg-grid"></div>
+        <div class="bg-glow glow-1"></div>
+        <div class="bg-glow glow-2"></div>
+        <div class="bg-glow glow-3"></div>
+        <canvas id="particles"></canvas>
+    </div>
+
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="shield-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="url(#grad1)" stroke="url(#grad1)" stroke-width="1.5"/>
+                        <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-text">PhishGuard</span>
+                <span class="brand-badge">AI</span>
+            </div>
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                <span class="status-text">System Active</span>
+            </div>
+        </nav>
+
+        <main>
+            <section class="hero">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    AI-Powered Phishing Detection
+                </div>
+                <h1 class="hero-title">
+                    Detect <span class="gradient-text">Phishing</span> URLs<br>
+                    Instantly &amp; Accurately
+                </h1>
+                <p class="hero-subtitle">
+                    Analyze any URL for phishing threats using advanced AI.
+                    Protect yourself from malicious websites and cyber attacks.
+                </p>
+            </section>
+
+            <section class="detector-section">
+                <div class="detector-card">
+                    <div class="card-glow"></div>
+                    <div class="detector-header">
+                        <div class="detector-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h2>URL Security Analysis</h2>
+                    </div>
+
+                    <form id="url-form">
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <input type="url" id="url-input" placeholder="Enter URL to analyze (e.g., https://suspicious-site.com)" required>
+                            <button type="submit" class="btn-analyze" id="analyze-btn">
+                                <span class="btn-text">Analyze</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="loading" id="loading" style="display: none;">
+                        <div class="loading-scanner">
+                            <div class="scanner-line"></div>
+                            <div class="scanner-shield">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="loading-text">Scanning for threats...</p>
+                        <div class="loading-bar">
+                            <div class="loading-progress"></div>
+                        </div>
+                    </div>
+
+                    <div class="result" id="result" style="display: none;">
+                        <div class="result-header">
+                            <h3>Analysis Report</h3>
+                            <button class="btn-close" id="close-result">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="result-body">
+                            <div class="risk-badge" id="risk-badge">
+                                <span class="risk-icon" id="risk-icon"></span>
+                                <span class="risk-text" id="risk-level">Safe</span>
+                            </div>
+                            <div class="risk-score-wrap">
+                                <span class="risk-score-label">Risk Score</span>
+                                <span class="risk-score-value" id="score-value">0%</span>
+                                <div class="risk-bar">
+                                    <div class="risk-bar-fill" id="risk-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-details" id="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Analysis</span>
+                                <p class="detail-text" id="analysis-text">Analyzing...</p>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Threat Indicators</span>
+                                <ul id="indicators-list"></ul>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Recommendations</span>
+                                <ul id="recommendations-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="error" id="error" style="display: none;">
+                        <p id="error-text"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="shield-icon small">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="url(#grad2)" stroke="url(#grad2)" stroke-width="1.5"/>
+                            <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1"/>
+                                    <stop offset="100%" style="stop-color:#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span>PhishGuard</span>
+                </div>
+                <p class="footer-text">Protecting you from online threats. Stay safe, stay vigilant.</p>
+                <div class="footer-divider"></div>
+                <p class="footer-copy">&copy; 2026 PhishGuard. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="frontend.js"></script>
+</body>
+</html>
